@@ -1,0 +1,82 @@
+# =========================
+# Python
+# =========================
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+*.egg-info/
+dist/
+build/
+
+# =========================
+# Virtual Environments
+# =========================
+.venv/
+venv/
+env/
+
+# =========================
+# Environment / Secrets
+# =========================
+.env
+.env.*
+*.key
+*.pem
+
+# =========================
+# OCR / ML Models & Caches
+# =========================
+.paddlehub/
+.paddlex/
+.paddleocr/
+**/inference/
+**/models/
+**/weights/
+
+# Paddle / ONNX cache
+~/.cache/
+.cache/
+
+# =========================
+# Tesseract / OCR Outputs
+# =========================
+*.traineddata
+tessdata/
+
+# =========================
+# Logs & Runtime Files
+# =========================
+*.log
+logs/
+*.tmp
+
+# =========================
+# Images / Test Artifacts
+# =========================
+*.jpg
+*.jpeg
+*.png
+*.bmp
+*.tiff
+*.webp
+
+# (keep sample images if needed)
+sample/*
+!sample/.gitkeep
+
+
+# =========================
+# IDEs / Editors
+# =========================
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# =========================
+# OS
+# =========================
+.DS_Store
+Thumbs.db
