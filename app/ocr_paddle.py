@@ -30,11 +30,11 @@ class PaddleOCREngine(OCRBase):
 
         return tmp.name
 
-    def read(self, image_path: str) -> str:
+    def read(self, image_path: str) -> dict:
         results = self.ocr.ocr(image_path)
 
         if not results or not isinstance(results, list):
-            return ""
+            return {"text": "", "confidence": 0.0}
 
         result = results[0]  # PaddleOCR v3 returns a dict per image
 
@@ -42,10 +42,17 @@ class PaddleOCREngine(OCRBase):
         scores = result.get("rec_scores", [])
 
         lines = []
+        valid_scores = []
         for text, score in zip(texts, scores):
             if score >= 0.5 and isinstance(text, str) and len(text.strip()) > 1:
                 lines.append(text.strip())
+                valid_scores.append(score)
 
-        return "\n".join(lines)
+        avg_confidence = sum(valid_scores) / len(valid_scores) if valid_scores else 0.0
+        
+        return {
+            "text": "\n".join(lines),
+            "confidence": avg_confidence
+        }
 
 

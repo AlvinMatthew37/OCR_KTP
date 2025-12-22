@@ -1,7 +1,7 @@
 # app/ocr.py
 
 # 🔁 SWITCH HERE
-USE_PADDLE = False
+USE_PADDLE = True
 
 if USE_PADDLE:
     from app.ocr_paddle import PaddleOCREngine
@@ -10,5 +10,5 @@ else:
     from app.ocr_tesseract import TesseractOCR
     _engine = TesseractOCR()
 
-def ocr_image(path: str) -> str:
+def ocr_image(path: str) -> dict:
     return _engine.read(path)

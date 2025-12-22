@@ -11,7 +11,7 @@ os.environ["TESSDATA_PREFIX"] = (
 )
 
 class TesseractOCR(OCRBase):
-    def read(self, image_path: str) -> str:
+    def read(self, image_path: str) -> dict:
         img = cv2.imread(image_path)
 
         # 1. Resize (VERY important for Tesseract)
@@ -40,11 +40,32 @@ class TesseractOCR(OCRBase):
             "-c preserve_interword_spaces=1"
         )
 
-        text = pytesseract.image_to_string(
+        data = pytesseract.image_to_data(
             thresh,
             lang="ind+eng",
-            config=config
+            config=config,
+            output_type=pytesseract.Output.DICT
         )
 
-        return text.strip()
+        lines = []
+        confidences = []
+        
+        n_boxes = len(data['text'])
+        for i in range(n_boxes):
+            text = data['text'][i]
+            conf = int(data['conf'][i])
+            
+            # Tesseract returns -1 for empty blocks/structure
+            if conf > 0 and text.strip():
+                lines.append(text)
+                confidences.append(conf)
+
+        avg_confidence = sum(confidences) / len(confidences) if confidences else 0.0
+        # Normalize to 0.0 - 1.0 range if Tesseract returns 0-100
+        avg_confidence = avg_confidence / 100.0
+
+        return {
+            "text": " ".join(lines),
+            "confidence": avg_confidence
+        }
 

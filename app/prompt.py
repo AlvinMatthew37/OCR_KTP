@@ -11,6 +11,7 @@ Rules:
 - nik must be digits only
 - If missing, use null
 - Return JSON only, no explanation
+- If the model ist able to determine the result then return saying that the image is not clear and give the expaination
 
 OCR TEXT:
 <<<
